@@ -1,0 +1,26 @@
+---
+// Formulario de suscripción conectado a MailerLite.
+// En el panel se pega el código HTML del formulario incrustado (o solo su dirección):
+// de ahí se toma la dirección de envío. Si el campo está vacío, el formulario queda en "Muy pronto".
+import sitio from '../data/sitio.json';
+import { mailerliteAction } from '../lib';
+interface Props { id: string; compacto?: boolean }
+const { id, compacto = false } = Astro.props;
+const action = mailerliteAction((sitio as any).mailerlite ?? '');
+---
+{action ? (
+  <form class={`form nlform${compacto ? ' compacto' : ''}`} action={action} method="post" target="_blank" data-ml>
+    <input type="email" name="fields[email]" id={`${id}-email`} required placeholder="tu@correo.com" aria-label="Correo electrónico" autocomplete="email" />
+    <input type="hidden" name="ml-submit" value="1" />
+    <input type="hidden" name="anticsrf" value="true" />
+    <button class="btn" type="submit">Suscribirme <span class="arr">→</span></button>
+    <p class="consent">Al suscribirte aceptas recibir nuestra carta por correo. Te llegará un correo para <b>confirmar tu suscripción</b>; sin esa confirmación no te enviamos nada. Te das de baja con un clic desde cualquier envío. Tus datos los guarda MailerLite y no los compartimos con nadie.</p>
+    <p class="ok" role="status" hidden></p>
+  </form>
+) : (
+  <form class={`form nlform off${compacto ? ' compacto' : ''}`} aria-disabled="true" onsubmit="return false">
+    <input type="email" id={`${id}-email`} disabled placeholder="tu@correo.com" aria-label="Correo electrónico (todavía no disponible)" />
+    <button class="btn" type="button" disabled>Muy pronto</button>
+    <p class="consent">La suscripción por correo se abrirá muy pronto. Cuando esté activa tendrás que confirmarla por correo y podrás darte de baja con un clic.</p>
+  </form>
+)}

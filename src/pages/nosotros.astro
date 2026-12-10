@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import Foto from '../components/Foto.astro';
+import sitio from '../data/sitio.json';
+import a from '../data/autores.json';
+import c from '../data/consultoria.json';
+---
+<Base title="Quiénes somos" nav="nosotros">
+  <section class="band"><div class="wrap">
+    <h1 data-reveal>Quiénes somos</h1>
+    <p class="lede" data-reveal>{sitio.firma} son dos personas con oficios que se necesitan: uno lee el poder en las leyes, el otro en las palabras. Pensamos con método, cambiamos de opinión cuando las pruebas lo piden y lo decimos en voz alta.</p>
+    <div class="people">
+      {a.autores.map((p, i) => (
+        <article class="pcard" data-reveal style={`--i:${i}`}>
+          <Foto src={p.foto} alt={p.nombre} etiqueta={`Foto de ${p.nombre}`} />
+          <h2>{p.nombre}</h2>
+          <p class="note" style="margin:0 0 8px">{p.area}</p>
+          <p>{p.bio}</p>
+          <div class="tags">{p.temas.map((t) => <span>{t}</span>)}</div>
+          {p.linkedin && <p style="margin:12px 0 0"><a class="more" href={p.linkedin} target="_blank" rel="noopener">LinkedIn →</a></p>}
+        </article>
+      ))}
+    </div>
+  </div></section>
+  <section class="band soft"><div class="wrap">
+    <h2 id="independencia">Cómo pensamos</h2>
+    <div class="svc">
+      <div><h3>Sin bando</h3><p>No tenemos partido. Peleamos contra los malos argumentos, vengan de donde vengan.</p></div>
+      <div><h3>Con pruebas</h3><p>Cada afirmación lleva su fuente. La opinión va marcada como opinión.</p></div>
+      <div><h3>Independencia</h3><p>{c.independencia}</p></div>
+    </div>
+  </div></section>
+</Base>

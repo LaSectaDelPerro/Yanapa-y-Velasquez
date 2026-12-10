@@ -1,0 +1,244 @@
+# Panel de edición del sitio (Sveltia CMS). Se entra en /admin.
+# Cada cambio que se guarda aquí crea un commit en GitHub y el sitio
+# se vuelve a publicar solo en uno o dos minutos. No hace falta tocar código.
+backend:
+  name: github
+  repo: LaSectaDelPerro/Yanapa-y-Velasquez
+  branch: main
+  commit_messages:
+    create: 'Nuevo: {{slug}}'
+    update: 'Editado: {{slug}}'
+    delete: 'Borrado: {{slug}}'
+    uploadMedia: 'Imagen: {{path}}'
+    deleteMedia: 'Imagen borrada: {{path}}'
+
+site_url: https://lasectadelperro.github.io/Yanapa-y-Velasquez
+display_url: https://lasectadelperro.github.io/Yanapa-y-Velasquez
+media_folder: public/imagenes
+public_folder: /imagenes
+locale: es
+
+collections:
+  - name: articulos
+    label: Artículos (revista y blog)
+    label_singular: Artículo
+    folder: src/content/articulos
+    create: true
+    identifier_field: titulo
+    slug: '{{slug}}'
+    summary: '{{titulo}} · {{fecha}}'
+    sortable_fields: [fecha, titulo, seccion]
+    view_filters:
+      - { label: Borradores, field: borrador, pattern: true }
+      - { label: Chaki Nacional, field: seccion, pattern: chaki }
+      - { label: Tedium Mundi, field: seccion, pattern: mundo }
+      - { label: Monitor de leyes, field: seccion, pattern: monitor }
+    fields:
+      - { name: titulo, label: Título, widget: string }
+      - { name: resumen, label: Resumen (una o dos frases), widget: text }
+      - name: seccion
+        label: Dónde se publica
+        widget: select
+        hint: 'Chaki Nacional = lo nacional. Tedium Mundi = lo internacional.'
+        options:
+          - { label: Chaki Nacional (nacional), value: chaki }
+          - { label: Tedium Mundi (internacional), value: mundo }
+          - { label: Monitor de leyes (fichas), value: monitor }
+          - { label: Análisis de la firma, value: firma }
+      - &eje
+        name: eje
+        label: Eje temático
+        widget: select
+        default: poder
+        options:
+          - { label: Poder y leyes, value: poder }
+          - { label: IA y educación, value: ia }
+          - { label: Lenguaje y discurso, value: lenguaje }
+          - { label: Economía y recursos, value: economia }
+          - { label: Cultura y sociedad, value: cultura }
+      - { name: autor, label: Autor, widget: select, options: [Emilio Yanapa, Pablo Velázquez, Emilio Yanapa y Pablo Velázquez, Zafado] }
+      - { name: fecha, label: Fecha, widget: datetime, time_format: false, date_format: 'YYYY-MM-DD', format: 'YYYY-MM-DD' }
+      - { name: destacado, label: Destacado, widget: boolean, default: false }
+      - { name: imagen, label: Imagen miniatura (opcional), widget: image, required: false, hint: 'Horizontal 16:9. Si no se sube, la web crea una miniatura con el título y el color del eje.' }
+      - { name: video, label: Video relacionado (opcional), widget: string, required: false, hint: 'Pega el enlace de TikTok, YouTube, Facebook o Instagram.' }
+      - { name: borrador, label: Borrador (no se publica), widget: boolean, default: false }
+      - { name: body, label: Texto, widget: markdown }
+
+  - name: videos
+    label: Videos de los programas
+    label_singular: Video
+    folder: src/content/videos
+    create: true
+    identifier_field: titulo
+    slug: '{{year}}-{{month}}-{{day}}-{{slug}}'
+    summary: '{{titulo}} · {{programa}} · {{fecha}}'
+    sortable_fields: [fecha, titulo, programa]
+    fields:
+      - { name: titulo, label: Título, widget: string }
+      - name: programa
+        label: Programa
+        widget: select
+        options:
+          - { label: Chaki Nacional, value: chaki }
+          - { label: Tedium Mundi, value: mundo }
+      - *eje
+      - { name: enlace, label: Enlace del video, widget: string, hint: 'Copia y pega el enlace de TikTok, YouTube, Facebook o Instagram. La plataforma se reconoce sola.' }
+      - { name: fecha, label: Fecha, widget: datetime, time_format: false, date_format: 'YYYY-MM-DD', format: 'YYYY-MM-DD' }
+      - { name: descripcion, label: Descripción corta (opcional), widget: text, required: false }
+      - { name: miniatura, label: Imagen de miniatura (opcional), widget: image, required: false, hint: 'En YouTube se pone sola. En TikTok, Facebook e Instagram conviene subir una captura.' }
+
+  - name: libros
+    label: Libros
+    label_singular: Libro
+    folder: src/content/libros
+    create: true
+    identifier_field: titulo
+    slug: '{{slug}}'
+    summary: '{{titulo}} · {{estado}}'
+    sortable_fields: [orden, titulo]
+    fields:
+      - { name: titulo, label: Título, widget: string }
+      - { name: autores, label: Autor o autores, widget: string }
+      - { name: resumen, label: Resumen, widget: text }
+      - { name: portada, label: Portada (vertical 2:3), widget: image, required: false }
+      - name: estado
+        label: Estado
+        widget: select
+        options:
+          - { label: A la venta, value: venta }
+          - { label: Gratis, value: gratis }
+          - { label: Próximamente, value: proximamente }
+      - { name: precio, label: Precio (si se vende), widget: string, required: false, hint: 'Ej. Bs 80 o USD 12' }
+      - { name: enlace, label: Enlace para comprar, widget: string, required: false, hint: 'WhatsApp, Hotmart, Amazon, etc.' }
+      - { name: pdf, label: PDF completo (solo libros gratis), widget: file, required: false, media_folder: /public/archivos, public_folder: /archivos, hint: 'Se descarga directo desde la web.' }
+      - { name: muestra_pdf, label: PDF de muestra (opcional), widget: file, required: false, media_folder: /public/archivos, public_folder: /archivos, hint: 'Ej. el primer capítulo.' }
+      - { name: boton, label: Texto del botón (opcional), widget: string, required: false }
+      - { name: indice, label: Índice (un capítulo por línea), widget: list, required: false }
+      - { name: orden, label: Orden en el estante, widget: number, default: 1, value_type: int }
+      - { name: regalo_suscripcion, label: Se regala al suscribirse, widget: boolean, default: false }
+      - { name: donacion, label: Mostrar el bloque de apoyo en este libro, widget: boolean, default: false }
+      - { name: body, label: Fragmento de muestra (se lee en la página), widget: markdown, required: false, hint: 'Pega aquí unas páginas del libro: la introducción o el primer capítulo.' }
+
+  - name: ajustes
+    label: Ajustes del sitio
+    files:
+      - name: redes
+        label: Redes sociales (todas)
+        file: src/data/redes.json
+        fields:
+          - name: firma
+            label: De la firma
+            widget: object
+            fields:
+              - { name: linkedin, label: LinkedIn (aparece en Contacto), widget: string, required: false }
+              - { name: facebook, label: Facebook, widget: string, required: false }
+              - { name: instagram, label: Instagram, widget: string, required: false }
+              - { name: x, label: X (Twitter), widget: string, required: false }
+              - { name: youtube, label: YouTube, widget: string, required: false }
+              - { name: tiktok, label: TikTok, widget: string, required: false }
+          - name: chaki
+            label: De Chaki Nacional
+            widget: object
+            fields: &redesprog
+              - { name: tiktok, label: TikTok, widget: string, required: false }
+              - { name: youtube, label: YouTube, widget: string, required: false }
+              - { name: facebook, label: Facebook, widget: string, required: false }
+              - { name: instagram, label: Instagram, widget: string, required: false }
+              - { name: x, label: X (Twitter), widget: string, required: false }
+          - name: mundo
+            label: De Tedium Mundi
+            widget: object
+            fields: *redesprog
+      - name: libros
+        label: Texto de la página de libros
+        file: src/data/libros.json
+        fields:
+          - { name: intro, label: Introducción, widget: text }
+      - name: sitio
+        label: Datos generales y contacto (correo, WhatsApp)
+        file: src/data/sitio.json
+        fields:
+          - { name: firma, label: Nombre de la firma, widget: string, hint: 'Use & entre los dos apellidos para que el logo lo resalte.' }
+          - { name: firma_nota, label: Nota interna, widget: string, required: false }
+          - { name: lema, label: Lema (titular de portada), widget: string }
+          - { name: descripcion, label: Descripción corta, widget: text }
+          - { name: correo, label: Correo público, widget: string, required: false }
+          - { name: whatsapp, label: WhatsApp (con código de país), widget: string, required: false, hint: 'Ej. 59170000000' }
+          - { name: mailerlite, label: 'MailerLite: código del formulario incrustado', widget: text, required: false, hint: 'Pega aquí todo el código HTML del formulario (Formularios > Formularios incrustados > Resumen > HTML). Al pegarlo se activa la suscripción en toda la web. Vacío = "Muy pronto".' }
+          - { name: formspree, label: Formspree (código del formulario), widget: string, required: false, hint: 'Al llenarlo se activa el formulario de contacto.' }
+          - name: donaciones
+            label: Donaciones (apoyo voluntario)
+            widget: object
+            fields:
+              - { name: activo, label: Mostrar en las páginas de los programas, widget: boolean, default: false }
+              - { name: titulo, label: Título, widget: string }
+              - { name: texto, label: Texto, widget: text }
+              - { name: enlace, label: Enlace para apoyar (PayPal, Ko-fi, etc.), widget: string, required: false }
+              - { name: boton, label: Texto del botón, widget: string, required: false }
+              - { name: qr, label: Código QR (por ejemplo, QR de tu banco), widget: image, required: false }
+      - name: autores
+        label: Quiénes somos y fotos
+        file: src/data/autores.json
+        fields:
+          - name: autores
+            label: Personas
+            widget: list
+            fields:
+              - { name: nombre, label: Nombre, widget: string }
+              - { name: inicial, label: Inicial, widget: string }
+              - { name: area, label: Área, widget: string }
+              - { name: bio, label: Biografía breve, widget: text }
+              - { name: temas, label: Temas, widget: list }
+              - { name: foto, label: Foto (retrato vertical 4:5), widget: image, required: false }
+              - { name: linkedin, label: LinkedIn personal (enlace completo), widget: string, required: false }
+          - name: seudonimo
+            label: Seudónimo
+            widget: object
+            fields: [{ name: nombre, label: Nombre, widget: string }, { name: nota, label: Nota que se muestra en sus artículos, widget: text }]
+          - { name: foto_duo, label: Foto de los dos juntos (opcional), widget: image, required: false }
+      - name: chaki
+        label: Chaki Nacional (textos)
+        file: src/data/chaki.json
+        fields: &prog
+          - { name: nombre, label: Nombre, widget: string }
+          - { name: lema, label: Lema, widget: string }
+          - { name: descripcion, label: Descripción, widget: text }
+          - name: partes
+            label: Partes
+            widget: list
+            fields: [{ name: nombre, label: Nombre, widget: string }, { name: cuando, label: Etiqueta, widget: string }, { name: texto, label: Descripción, widget: text }]
+      - name: mundo
+        label: Tedium Mundi (textos)
+        file: src/data/mundo.json
+        fields: *prog
+      - name: consultoria
+        label: Consultoría
+        file: src/data/consultoria.json
+        fields:
+          - { name: intro, label: Introducción, widget: text }
+          - name: servicios
+            label: Servicios
+            widget: list
+            fields:
+              - { name: titulo, label: Título, widget: string }
+              - { name: lidera, label: Lidera, widget: string }
+              - { name: texto, label: Descripción, widget: text }
+              - { name: para, label: Para quién, widget: string }
+              - { name: entregables, label: Entregables, widget: list }
+          - name: pasos
+            label: Cómo trabajamos
+            widget: list
+            fields: [{ name: titulo, label: Paso, widget: string }, { name: texto, label: Descripción, widget: text }]
+          - { name: independencia, label: Regla de independencia, widget: text }
+      - name: monitor
+        label: Monitor de leyes
+        file: src/data/monitor.json
+        fields:
+          - { name: titulo, label: Título, widget: string }
+          - { name: bajada, label: Bajada, widget: text }
+          - { name: primer_numero, label: Aviso (ej. primer número), widget: string }
+          - name: semaforo
+            label: Semáforo
+            widget: list
+            fields: [{ name: color, label: Color, widget: select, options: [verde, ambar, rojo] }, { name: nombre, label: Nombre, widget: string }, { name: texto, label: Descripción, widget: text }]
+          - { name: ficha, label: Partes de cada ficha, widget: list }

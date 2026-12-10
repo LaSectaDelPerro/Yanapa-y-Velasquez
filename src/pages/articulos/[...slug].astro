@@ -1,0 +1,50 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Card from '../../components/Card.astro';
+import Newsletter from '../../components/Newsletter.astro';
+import { SECCIONES } from '../../content.config';
+import { publicados, url, fecha, minutos, img, infoVideo } from '../../lib';
+import autores from '../../data/autores.json';
+
+export async function getStaticPaths() {
+  const posts = await publicados();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post, posts } }));
+}
+const { post, posts } = Astro.props;
+const d = post.data;
+const { Content } = await render(post);
+const rel = [...posts.filter((p) => p !== post && p.data.seccion === d.seccion), ...posts.filter((p) => p !== post && p.data.seccion !== d.seccion)].slice(0, 3);
+---
+<Base title={d.titulo} description={d.resumen} image={d.imagen ? img(d.imagen) : undefined} seccion={d.seccion}>
+  <article class="band"><div class="read">
+    <a class="kick" href={url(`seccion/${d.seccion}/`)}>{SECCIONES[d.seccion]}</a>
+    <h1>{d.titulo}</h1>
+    <p class="by">Por {d.autor} · {fecha(d.fecha)} · {minutos(post.body)} min de lectura</p>
+    {d.imagen && <div class="cover"><img src={img(d.imagen)} alt="" /></div>}
+    {d.video && <p><a class="btn alt" href={d.video} target="_blank" rel="noopener">Ver el video en {infoVideo(d.video).plataforma} ↗</a></p>}
+    {d.autor === autores.seudonimo?.nombre && <p class="ok">{autores.seudonimo.nota}</p>}
+    <div class="body"><Content /></div>
+    <div class="share">
+      <button class="btn alt" type="button" data-copy>Copiar enlace</button>
+      <a class="btn alt" href={`https://wa.me/?text=${encodeURIComponent(d.titulo + ' ' + new URL(Astro.url.pathname, Astro.site))}`} target="_blank" rel="noopener">Compartir por WhatsApp</a>
+      <a class="btn" href="#suscribirse" style="margin-left:auto">Suscribirme</a>
+    </div>
+  </div></article>
+  {rel.length > 0 && (
+    <section class="band" style="padding-top:0"><div class="wrap">
+      <div class="head"><h2>Sigue leyendo</h2></div>
+      <div class="grid">{rel.map((p, i) => <Card post={p} i={i} />)}</div>
+    </div></section>
+  )}
+  <Newsletter />
+</Base>
+<script>
+  document.addEventListener('astro:page-load', () => {
+    document.querySelector<HTMLButtonElement>('[data-copy]')?.addEventListener('click', async (e) => {
+      const b = e.currentTarget as HTMLButtonElement;
+      try { await navigator.clipboard.writeText(location.href); b.textContent = 'Enlace copiado'; }
+      catch { b.textContent = 'No se pudo copiar'; }
+    });
+  });
+</script>

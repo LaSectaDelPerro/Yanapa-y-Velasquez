@@ -1,0 +1,16 @@
+---
+// Foto con espacio reservado: si no hay imagen, muestra un marco que dice qué foto va ahí.
+import { img as toImg } from '../lib';
+interface Props { src?: string; alt: string; etiqueta: string; formato?: string; ratio?: string; class?: string }
+const { src, alt, etiqueta, formato = 'retrato vertical 4:5', ratio = '4/5', class: cls = '' } = Astro.props;
+const img = toImg(src);
+---
+<figure class={`foto ${cls}`} style={`aspect-ratio:${ratio}`}>
+  {img ? <img src={img} alt={alt} loading="lazy" /> : (
+    <div class="ph" role="img" aria-label={`Espacio reservado: ${etiqueta}`}>
+      <svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M4 7h3l2-2.5h6L17 7h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z"/><circle cx="12" cy="12.5" r="3.6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+      <strong>{etiqueta}</strong>
+      <span>{formato}</span>
+    </div>
+  )}
+</figure>

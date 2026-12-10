@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import Foto from '../components/Foto.astro';
+import c from '../data/consultoria.json';
+import { url } from '../lib';
+---
+<Base title="Consultoría" nav="consultoria" description={c.intro}>
+  <section class="band"><div class="wrap">
+    <p class="kick" data-reveal>Consultoría</p>
+    <h1 data-reveal>Entender el problema antes de decidir</h1>
+    <p class="lede" data-reveal>{c.intro}</p>
+  </div></section>
+  <section class="band" style="padding-top:0"><div class="wrap offer">
+    {c.servicios.map((s, i) => (
+      <article class="oitem" data-reveal>
+        <span class="num">0{i + 1}</span>
+        <div>
+          <h2>{s.titulo}</h2>
+          <p class="lede" style="margin-bottom:10px">{s.texto}</p>
+          <p class="note">Para: {s.para} · Lidera: {s.lidera}</p>
+        </div>
+        <ul class="ent">{s.entregables.map((e) => <li>{e}</li>)}</ul>
+      </article>
+    ))}
+  </div></section>
+  <section class="band soft"><div class="wrap">
+    <h2>Cómo trabajamos</h2>
+    <div class="steps">{c.pasos.map((p, i) => <div data-reveal style={`--i:${i}`}><b>{p.titulo}</b>{p.texto}</div>)}</div>
+  </div></section>
+  <section class="band"><div class="wrap two">
+    <Foto etiqueta="Foto de trabajo: los dos en una reunión o taller" formato="horizontal 3:2" ratio="3/2" alt="" />
+    <div data-reveal>
+      <h2 id="independencia">Nuestra regla de independencia</h2>
+      <p class="lede">{c.independencia}</p>
+      <a class="btn" href={url('contacto/')}>Agendar una conversación <span class="arr">→</span></a>
+    </div>
+  </div></section>
+</Base>

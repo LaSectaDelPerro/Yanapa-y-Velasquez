@@ -1,0 +1,53 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Donar from '../../components/Donar.astro';
+import Newsletter from '../../components/Newsletter.astro';
+import { libros, img, url, etiquetaLibro } from '../../lib';
+export async function getStaticPaths() {
+  return (await libros()).map((b) => ({ params: { id: b.id }, props: { b } }));
+}
+const { b } = Astro.props;
+const d = b.data;
+const { Content } = await render(b);
+const tieneMuestra = (b.body ?? '').trim().length > 0;
+const compra = d.estado === 'venta' && d.enlace;
+const descarga = d.estado === 'gratis' && (d.pdf || d.enlace);
+---
+<Base title={d.titulo} nav="libros" description={d.resumen} image={d.portada ? img(d.portada) : undefined}>
+  <section class="band"><div class="wrap book">
+    <div class="tapa big" data-reveal>{d.portada ? <img src={img(d.portada)} alt={`Portada de ${d.titulo}`} /> : <span class="tapa-tx"><strong>{d.titulo}</strong><span>{d.autores}</span></span>}</div>
+    <div data-reveal style="--i:1">
+      <a class="kick" href={url('libros/')}>← Libros</a>
+      <span class={`pill ${d.estado}`} style="margin-left:12px">{etiquetaLibro(d)}</span>
+      <h1>{d.titulo}</h1>
+      <p class="note" style="margin:-4px 0 14px">{d.autores}</p>
+      <p class="lede">{d.resumen}</p>
+      <div class="acts">
+        {compra && <a class="btn" href={d.enlace} target="_blank" rel="noopener">{d.boton || `Comprar${d.precio ? ' · ' + d.precio : ''}`} <span class="arr">→</span></a>}
+        {descarga && <a class="btn" href={d.pdf ? img(d.pdf) : d.enlace} target="_blank" rel="noopener" download={d.pdf ? '' : undefined}>{d.boton || 'Descargar gratis (PDF)'} <span class="arr">↓</span></a>}
+        {tieneMuestra && <a class="btn alt" href="#muestra">Leer un fragmento</a>}
+        {d.muestra_pdf && <a class="btn alt" href={img(d.muestra_pdf)} target="_blank" rel="noopener">Muestra en PDF ↓</a>}
+        {d.estado === 'proximamente' && <a class="btn alt" href="#suscribirse">Avísame cuando salga</a>}
+      </div>
+    </div>
+  </div></section>
+  {(d.indice.length > 0 || tieneMuestra) && (
+    <section class="band soft" style="padding-top:clamp(28px,4vw,56px)"><div class="wrap muestra-wrap">
+      {d.indice.length > 0 && <div class="indice" data-reveal><h2>Índice</h2><ol>{d.indice.map((x) => <li>{x}</li>)}</ol></div>}
+      {tieneMuestra && (
+        <article class="frag" id="muestra" data-reveal style="--i:1">
+          <p class="note">Fragmento de muestra</p>
+          <div class="body"><Content /></div>
+          <div class="fade" aria-hidden="true"></div>
+          <div class="acts" style="margin-top:18px">
+            {compra && <a class="btn" href={d.enlace} target="_blank" rel="noopener">Seguir leyendo: comprar el libro →</a>}
+            {descarga && <a class="btn" href={d.pdf ? img(d.pdf) : d.enlace} target="_blank" rel="noopener">Seguir leyendo: descargar gratis ↓</a>}
+          </div>
+        </article>
+      )}
+    </div></section>
+  )}
+  {d.donacion && <section class="band"><div class="wrap"><Donar forzar /></div></section>}
+  <Newsletter />
+</Base>

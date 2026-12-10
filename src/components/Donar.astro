@@ -1,0 +1,18 @@
+---
+// Bloque discreto de apoyo. Solo aparece si está activado en el panel (Ajustes > Datos generales > Donaciones).
+import sitio from '../data/sitio.json';
+import { img } from '../lib';
+const d = (sitio as any).donaciones;
+const { forzar = false } = Astro.props;
+const on = d && (d.activo || forzar) && (d.enlace || d.qr);
+---
+{on && (
+  <aside class="donar" data-reveal>
+    <div>
+      <h3>{d.titulo}</h3>
+      <p>{d.texto}</p>
+      {d.enlace && <a class="btn alt" href={d.enlace} target="_blank" rel="noopener">{d.boton || 'Apoyar'} ↗</a>}
+    </div>
+    {d.qr && <img class="qr" src={img(d.qr)} alt="Código QR para apoyar" loading="lazy" />}
+  </aside>
+)}

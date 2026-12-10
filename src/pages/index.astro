@@ -1,0 +1,117 @@
+---
+import Base from '../layouts/Base.astro';
+import Card from '../components/Card.astro';
+import Foto from '../components/Foto.astro';
+import Programa from '../components/Programa.astro';
+import chaki from '../data/chaki.json';
+import mundo from '../data/mundo.json';
+import Newsletter from '../components/Newsletter.astro';
+import sitio from '../data/sitio.json';
+import a from '../data/autores.json';
+import c from '../data/consultoria.json';
+import { publicados, videos, url, infoVideo, fecha, img } from '../lib';
+import { EJES, SECCIONES } from '../content.config';
+const todos = await publicados();
+const vids = await videos();
+// Lo último: artículos y videos mezclados por fecha.
+const ultimo = [...todos.map((p) => ({ k: 'a', f: p.data.fecha, p })), ...vids.map((v) => ({ k: 'v', f: v.data.fecha, v }))]
+  .sort((a, b) => b.f.valueOf() - a.f.valueOf()).slice(0, 8);
+const cuenta = (t: string) => ({ a: todos.filter((p) => p.data.seccion === t).length, v: vids.filter((v) => v.data.programa === t).length });
+const progs = [
+  { k: 'chaki', n: chaki.nombre, l: 'Lo nacional', href: url('chaki-nacional/'), ...cuenta('chaki') },
+  { k: 'mundo', n: mundo.nombre, l: 'Lo internacional', href: url('tedium-mundi/'), ...cuenta('mundo') },
+];
+const ejeN = (e: string) => todos.filter((p) => p.data.eje === e).length + vids.filter((v) => v.data.eje === e).length;
+---
+<Base nav="inicio">
+  <section class="band"><div class="wrap hero">
+    <div data-reveal>
+      <p class="kick">Análisis legal, político y de IA · Bolivia</p>
+      <h1 class="big">{sitio.lema}</h1>
+      <p class="lede">Somos {a.autores.map((p) => p.nombre).join(' y ')}. Leemos leyes, decretos, discursos y políticas de inteligencia artificial, y te decimos qué significan y qué te van a costar. Sin bando, con pruebas.</p>
+      <div class="acts">
+        <a class="btn" href={url('consultoria/')}>Ver consultoría <span class="arr">→</span></a>
+        <a class="btn alt" href="#programas">Ver los programas</a>
+      </div>
+    </div>
+    <div class="duo" data-reveal style="--i:1">
+      {a.foto_duo ? <Foto src={a.foto_duo} alt={`${a.autores[0].nombre} y ${a.autores[1].nombre}`} etiqueta="Foto de los dos" ratio="5/4" /> : (
+        a.autores.map((p, i) => <Foto src={p.foto} alt={p.nombre} etiqueta={`Foto de ${p.nombre}`} class={i ? 'lo' : 'hi'} />)
+      )}
+    </div>
+  </div></section>
+
+  <section class="band progband" id="programas"><div class="wrap">
+    <div class="progcards">
+      {progs.map((p, i) => (
+        <a class={`pcard ${p.k}`} href={p.href} data-reveal style={`--i:${i}`}>
+          <span class="pl">{p.l}</span>
+          <span class="pn">{p.n}</span>
+          <span class="pc">{p.v} videos · {p.a} textos <span class="arr">→</span></span>
+        </a>
+      ))}
+    </div>
+  </div></section>
+
+  <section class="band" style="padding-top:clamp(20px,3vw,40px)"><div class="wrap">
+    <div class="head"><h2>Lo último</h2><a class="note" href={url('buscar/')}>Buscar →</a></div>
+    {ultimo.length ? (
+      <div class="rail mix">
+        {ultimo.map((it, i) => it.k === 'a' ? <Card post={it.p} i={i} /> : (() => { const v = it.v!; const inf = infoVideo(v.data.enlace); const mini = img(v.data.miniatura) || (inf.yt ? `https://i.ytimg.com/vi/${inf.yt}/hqdefault.jpg` : ''); return (
+          <article class="post vpost" data-reveal style={`--i:${i % 3}`}>
+            <div class={`thumb e-${v.data.eje}`}>{mini ? <img src={mini} alt="" loading="lazy" /> : <span class="gen vgen" aria-hidden="true"><span class="vplay">▶</span></span>}<span class="vtag">{inf.plataforma}</span></div>
+            <p class="kick"><span class={`edot e-${v.data.eje}`}></span>{EJES[v.data.eje]} · {SECCIONES[v.data.programa]}</p>
+            <h3><a href={v.data.enlace} target="_blank" rel="noopener">{v.data.titulo} ↗</a></h3>
+            {v.data.descripcion && <p>{v.data.descripcion}</p>}
+            <span class="by">Video · {fecha(v.data.fecha)}</span>
+          </article>); })())}
+      </div>
+    ) : <p class="empty">Aquí aparecerán los artículos y videos más recientes de Chaki Nacional, Tedium Mundi y la firma.</p>}
+  </div></section>
+
+  <section class="band" style="padding-top:0"><div class="wrap">
+    <div class="head"><h2>Explora por eje</h2></div>
+    <div class="ejes">
+      {Object.entries(EJES).map(([k, t], i) => (
+        <a class={`eje e-${k}`} href={url(`eje/${k}/`)} data-reveal style={`--i:${i}`}>
+          <span class="en">{t}</span><span class="ec">{ejeN(k)} {ejeN(k) === 1 ? "publicación" : "publicaciones"} →</span>
+        </a>
+      ))}
+    </div>
+  </div></section>
+
+  <section class="band soft"><div class="wrap">
+    <div class="head"><h2>Qué hacemos</h2><a class="note" href={url('consultoria/')}>Todos los servicios →</a></div>
+    <div class="svc">
+      {c.servicios.map((s, i) => (
+        <a class="svcard" href={url('consultoria/')} data-reveal style={`--i:${i}`}>
+          <span class="num">0{i + 1}</span>
+          <h3>{s.titulo}</h3>
+          <p>{s.texto}</p>
+          <span class="note">Para: {s.para}</span>
+        </a>
+      ))}
+    </div>
+  </div></section>
+
+  <section class="band"><div class="wrap two">
+    <div data-reveal>
+      <p class="kick">Nuevo · cada mes</p>
+      <h2>Monitor de leyes</h2>
+      <p class="lede">Las normas del mes explicadas en una página cada una, con un semáforo de riesgo. Gratis, para quien tiene que decidir.</p>
+      <a class="btn" href={url('monitor/')}>Ver cómo funciona <span class="arr">→</span></a>
+    </div>
+    <div class="ficha" data-reveal style="--i:1">
+      <p class="note" style="margin:0 0 6px">Ejemplo de ficha</p>
+      <h3>Ley N.° ___ · Nombre de la norma</h3>
+      <ol><li>Qué dice, en cinco líneas</li><li>A quién afecta y desde cuándo</li><li>Riesgos y escenarios</li></ol>
+      <div class="sem"><span class="dot verde"></span><span class="dot ambar"></span><span class="dot rojo"></span></div>
+    </div>
+  </div></section>
+
+  <Programa c={chaki} tema="chaki" pagina="chaki-nacional/" compacto />
+  <Programa c={mundo} tema="mundo" pagina="tedium-mundi/" compacto />
+
+
+  <Newsletter />
+</Base>

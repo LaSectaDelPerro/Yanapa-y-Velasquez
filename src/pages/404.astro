@@ -1,0 +1,7 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../lib';
+---
+<Base title="Página no encontrada">
+  <section class="band"><div class="wrap"><h1>Esta página no existe</h1><p class="lede">Quizá el enlace cambió o el artículo se movió.</p><a class="btn" href={url()}>Volver a la portada</a></div></section>
+</Base>

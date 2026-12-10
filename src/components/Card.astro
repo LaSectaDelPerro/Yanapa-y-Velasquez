@@ -1,0 +1,20 @@
+---
+import { SECCIONES, EJES } from '../content.config';
+import { url, fecha, img } from '../lib';
+const { post, i = 0 } = Astro.props;
+const d = post.data;
+const sec = SECCIONES[d.seccion as keyof typeof SECCIONES];
+const eje = EJES[d.eje as keyof typeof EJES];
+---
+<article class={`post s-${d.seccion}`} data-reveal data-eje={d.eje} style={`--i:${i % 3}`}>
+  <div class={`thumb e-${d.eje}`}>
+    {d.imagen ? <img src={img(d.imagen)} alt="" loading="lazy" /> : (
+      <span class="gen" aria-hidden="true"><span class="gsec">{sec}</span><span class="gtit">{d.titulo}</span></span>
+    )}
+    {d.video && <span class="vtag">▶ Video</span>}
+  </div>
+  <p class="kick"><span class={`edot e-${d.eje}`}></span>{eje} · {sec}</p>
+  <h3><a href={url(`articulos/${post.id}/`)}>{d.titulo}</a></h3>
+  <p>{d.resumen}</p>
+  <span class="by">{d.autor} · {fecha(d.fecha)}</span>
+</article>

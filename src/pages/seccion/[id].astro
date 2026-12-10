@@ -1,0 +1,22 @@
+---
+import Base from '../../layouts/Base.astro';
+import Card from '../../components/Card.astro';
+import Newsletter from '../../components/Newsletter.astro';
+import { SECCIONES } from '../../content.config';
+import { publicados } from '../../lib';
+export function getStaticPaths() {
+  return Object.keys(SECCIONES).map((id) => ({ params: { id } }));
+}
+const { id } = Astro.params as { id: keyof typeof SECCIONES };
+const posts = (await publicados()).filter((p) => p.data.seccion === id);
+---
+<Base title={SECCIONES[id]} seccion={id}>
+  <section class="band"><div class="wrap">
+    <p class="kick">Sección</p>
+    <h1>{SECCIONES[id]}</h1>
+    <div class="grid" style="margin-top:28px">
+      {posts.length ? posts.map((p, i) => <Card post={p} i={i} />) : <p class="empty">Aún no hay artículos en esta sección.</p>}
+    </div>
+  </div></section>
+  <Newsletter />
+</Base>

@@ -1,0 +1,11 @@
+{
+  "titulo": "Monitor de leyes",
+  "bajada": "Cada mes, las normas que importan explicadas en una página cada una: qué dicen, a quién afectan y cuánto riesgo traen.",
+  "primer_numero": "Primer número: enero de 2027",
+  "semaforo": [
+    { "color": "verde", "nombre": "Bajo riesgo", "texto": "Cambia poco o aclara reglas que ya existían." },
+    { "color": "ambar", "nombre": "Atención", "texto": "Cambia costos, plazos o permisos. Conviene revisarla con calma." },
+    { "color": "rojo", "nombre": "Alto riesgo", "texto": "Cambia reglas de fondo, tiene vacíos o puede terminar en conflicto." }
+  ],
+  "ficha": ["Qué dice, en cinco líneas", "A quién afecta y desde cuándo", "Qué cambia respecto a lo anterior", "Riesgos y escenarios", "Qué haríamos nosotros"]
+}

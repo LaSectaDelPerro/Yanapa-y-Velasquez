@@ -1,0 +1,24 @@
+---
+import sitio from '../data/sitio.json';
+import { libros } from '../lib';
+import NLForm from './NLForm.astro';
+const regalo = (await libros()).map((b) => b.data).find((b) => b.regalo_suscripcion);
+const { id = 'nl' } = Astro.props;
+---
+<section class="band nl" id="suscribirse">
+  <div class="wrap nlin">
+    <div data-reveal>
+      <h2>{regalo ? <>Suscríbete y recibe gratis <em>{regalo.titulo}</em></> : 'Recibe lo nuevo en tu correo'}</h2>
+      <p>Nuestra carta: un análisis serio cada quincena y lo mejor de nuestros programas.{regalo && regalo.estado === 'proximamente' && ' Te enviaremos el libro en cuanto salga.'}</p>
+      <NLForm id={id} />
+    </div>
+    <div class="mail" data-reveal style="--i:1" aria-hidden="true">
+      <div class="bar">De: {sitio.firma} · Asunto: La letra chica de la quincena</div>
+      <div class="bd">
+        <h4>Lo que pasó adentro y afuera, explicado en serio</h4>
+        <p style="margin:0 0 8px">Cada quincena: una ley leída a fondo, lo que pasa en el mundo y por qué nos importa, y lo nuevo de Chaki Nacional y Tedium Mundi.</p>
+        <span class="cta">Leer en la web</span>
+      </div>
+    </div>
+  </div>
+</section>

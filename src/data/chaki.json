@@ -1,0 +1,17 @@
+{
+  "nombre": "Chaki Nacional",
+  "lema": "Lo que pasó anoche en el país, explicado con resaca y con pruebas.",
+  "descripcion": "Programa y revista sobre lo nacional. Bolivia amanece con chaki casi todos los días: alguien tiene que contarle qué pasó anoche y qué significa. Sin bando y con la fuente en pantalla.",
+  "partes": [
+    {
+      "nombre": "El programa",
+      "cuando": "Video",
+      "texto": "Videos cortos en TikTok, YouTube, Facebook e Instagram sobre lo que pasa en Bolivia."
+    },
+    {
+      "nombre": "La revista",
+      "cuando": "Texto",
+      "texto": "Cada tema, por escrito y con todas sus fuentes, aquí en la web."
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+---
+import Base from '../layouts/Base.astro';
+import sitio from '../data/sitio.json';
+import redesData from '../data/redes.json';
+import autores from '../data/autores.json';
+import { listaRedes } from '../lib';
+const fs = sitio.formspree.trim();
+const action = fs ? (fs.startsWith('http') ? fs : `https://formspree.io/f/${fs}`) : '';
+const wa = sitio.whatsapp.replace(/\D/g, '');
+const waTxt = sitio.whatsapp.trim();
+const canales = [
+  sitio.correo && ['Correo', sitio.correo, `mailto:${sitio.correo}`],
+  wa && ['WhatsApp', waTxt, `https://wa.me/${wa}`],
+  ...autores.autores.filter((p) => p.linkedin).map((p) => ['LinkedIn', p.nombre, p.linkedin]),
+  ...listaRedes(redesData.firma).map(([n, v]) => [n, v.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''), v]),
+].filter(Boolean) as string[][];
+---
+<Base title="Contacto" nav="contacto">
+  <section class="band"><div class="wrap two">
+    <div data-reveal>
+      <h1>Contacto</h1>
+      <p class="lede">Para consultorías, entrevistas, charlas o colaboraciones con Chaki Nacional.</p>
+      {action ? (
+        <form class="cform" action={action} method="POST" id="cform">
+          <div><label for="c-name">Nombre</label><input id="c-name" name="nombre" required autocomplete="name" /></div>
+          <div><label for="c-mail">Correo</label><input id="c-mail" name="email" type="email" required autocomplete="email" /></div>
+          <div><label for="c-topic">Tema</label><select id="c-topic" name="tema"><option>Consultoría: leyes y riesgo político</option><option>Consultoría: IA en el Estado o la educación</option><option>Consultoría: discurso y comunicación</option><option>Invitación a medio, charla o colaboración</option><option>Chaki Nacional o Tedium Mundi</option><option>Otro</option></select></div>
+          <div><label for="c-msg">Mensaje</label><textarea id="c-msg" name="mensaje" rows="5" required></textarea></div>
+          <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" />
+          <div><button class="btn" type="submit">Enviar mensaje <span class="arr">→</span></button></div>
+          <p class="ok" role="status" hidden></p>
+        </form>
+      ) : (
+        <p class="ok">El formulario de contacto se activará pronto.{sitio.correo && <> Mientras tanto, escríbenos a <strong>{sitio.correo}</strong>.</>}</p>
+      )}
+    </div>
+    <div class="how" data-reveal style="--i:1">
+      <h3>Escríbenos directo</h3>
+      <ul class="clist">
+        {canales.map(([n, t, h]) => <li><a href={h} target="_blank" rel="noopener"><b>{n}</b><span>{t}</span></a></li>)}
+        {!sitio.correo && <li><div class="pronto"><b>Correo</b><span>Próximamente</span></div></li>}
+        {!wa && <li><div class="pronto"><b>WhatsApp</b><span>Próximamente</span></div></li>}
+      </ul>
+      <h3 style="margin-top:22px">Consultoría</h3>
+      <p style="margin:0 0 8px">Cuéntanos brevemente qué necesitas, para quién y en qué plazo. Respondemos en un máximo de tres días hábiles para agendar una primera conversación sin costo.</p>
+    </div>
+  </div></section>
+</Base>
+<script>
+  document.addEventListener('astro:page-load', () => {
+    const f = document.getElementById('cform') as HTMLFormElement | null;
+    f?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const ok = f.querySelector<HTMLElement>('.ok')!;
+      ok.hidden = false; ok.textContent = 'Enviando…';
+      try {
+        const r = await fetch(f.action, { method: 'POST', body: new FormData(f), headers: { Accept: 'application/json' } });
+        ok.textContent = r.ok ? 'Gracias. Tu mensaje llegó y te responderemos pronto.' : 'No se pudo enviar. Intenta de nuevo en unos minutos.';
+        if (r.ok) f.reset();
+      } catch { ok.textContent = 'No se pudo enviar. Revisa tu conexión.'; }
+    });
+  });
+</script>

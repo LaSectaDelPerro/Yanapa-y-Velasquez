@@ -1,0 +1,33 @@
+{
+  "intro": "Trabajamos con empresas, instituciones públicas, organismos internacionales y equipos políticos que necesitan entender un problema antes de decidir. Trabajamos con quien paga, no para quien manda: nuestra independencia es lo que vendemos.",
+  "servicios": [
+    {
+      "titulo": "Leyes y riesgo político",
+      "lidera": "Pablo Velázquez",
+      "texto": "Qué dice una norma, a quién afecta, qué puede pasar y cuándo.",
+      "para": "Empresas, inversionistas, cámaras, ONG y embajadas",
+      "entregables": ["Informe de una ley o decreto en cinco páginas", "Mapa de actores y escenarios", "Sesión de explicación para directorios"]
+    },
+    {
+      "titulo": "IA en el Estado y la educación",
+      "lidera": "Emilio Yanapa",
+      "texto": "Políticas de uso de inteligencia artificial que se puedan cumplir, y docentes que sepan qué hacer con ella.",
+      "para": "Ministerios, alcaldías, colegios, universidades y cooperación",
+      "entregables": ["Taller para docentes o funcionarios", "Política institucional de uso de IA", "Diagnóstico de riesgos y usos"]
+    },
+    {
+      "titulo": "Discurso y comunicación",
+      "lidera": "Emilio y Pablo",
+      "texto": "Qué dice de verdad un discurso, qué promete y dónde falla su argumento. También para revisar el propio.",
+      "para": "Equipos políticos, empresas y medios",
+      "entregables": ["Análisis de discursos y campañas", "Revisión de mensajes clave", "Entrenamiento en argumentación"]
+    }
+  ],
+  "pasos": [
+    { "titulo": "Conversación", "texto": "Una primera reunión sin costo para entender la necesidad." },
+    { "titulo": "Propuesta", "texto": "Alcance, plazos y honorarios por escrito." },
+    { "titulo": "Trabajo", "texto": "Informes, talleres o asesoría según lo acordado." },
+    { "titulo": "Cierre", "texto": "Entrega final y una sesión de seguimiento." }
+  ],
+  "independencia": "No analizamos en público los temas de un cliente activo. Si mencionamos a alguien con quien trabajamos, lo decimos. Cuando nos equivocamos, lo corregimos a la vista."
+}

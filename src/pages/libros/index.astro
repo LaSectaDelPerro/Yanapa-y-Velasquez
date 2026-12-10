@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import Newsletter from '../../components/Newsletter.astro';
+import l from '../../data/libros.json';
+import { libros, img, url, etiquetaLibro } from '../../lib';
+const lista = await libros();
+---
+<Base title="Libros" nav="libros" description={l.intro}>
+  <section class="band"><div class="wrap">
+    <h1 data-reveal>Libros</h1>
+    <p class="lede" data-reveal>{l.intro}</p>
+    <div class="shelf">
+      {lista.length ? lista.map((b, i) => (
+        <a class="bk" href={url(`libros/${b.id}/`)} data-reveal style={`--i:${i % 4}`}>
+          <span class="tapa">{b.data.portada ? <img src={img(b.data.portada)} alt="" loading="lazy" /> : <span class="tapa-tx"><strong>{b.data.titulo}</strong><span>{b.data.autores}</span></span>}</span>
+          <span class={`pill ${b.data.estado}`}>{etiquetaLibro(b.data)}</span>
+          <h3>{b.data.titulo}</h3>
+          <span class="note">{b.data.autores}</span>
+          <span class="more">Ver índice y leer un fragmento →</span>
+        </a>
+      )) : <p class="empty">Aquí aparecerán nuestros libros.</p>}
+    </div>
+  </div></section>
+  <Newsletter />
+</Base>

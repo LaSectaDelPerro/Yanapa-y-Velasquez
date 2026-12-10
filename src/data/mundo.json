@@ -1,0 +1,17 @@
+{
+  "nombre": "Tedium Mundi",
+  "lema": "Mundo triste y enfermo, explicado sin consuelo y con pruebas.",
+  "descripcion": "Programa y revista sobre lo internacional: guerras, mercados, elecciones y tecnología, y lo que todo eso le cuesta a Bolivia y a América Latina. Tedium mundi: el hastío del mundo, mirado de frente y sin anestesia.",
+  "partes": [
+    {
+      "nombre": "El programa",
+      "cuando": "Video",
+      "texto": "Videos sobre lo que pasa en el mundo y por qué te debería importar aquí."
+    },
+    {
+      "nombre": "La revista",
+      "cuando": "Texto",
+      "texto": "Cada tema, por escrito y con todas sus fuentes, aquí en la web."
+    }
+  ]
+}

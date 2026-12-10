@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import ProgramaPagina from '../components/ProgramaPagina.astro';
+import Foto from '../components/Foto.astro';
+import Newsletter from '../components/Newsletter.astro';
+import c from '../data/mundo.json';
+---
+<Base title="Tedium Mundi" nav="mundo" description={c.lema}>
+  <ProgramaPagina c={c} tema="mundo" pagina="tedium-mundi/">
+  <section class="band mundo2" id="sobre"><div class="wrap two">
+    <Foto etiqueta="Foto del set de Tedium Mundi" formato="horizontal 16:9" ratio="16/9" alt="" />
+    <div data-reveal>
+      <h2>¿Por qué Tedium Mundi?</h2>
+      <p>Tedium mundi es latín para "el hastío del mundo": un mundo triste y enfermo. Porque el optimismo de las noticias internacionales casi nunca sobrevive a los datos. Schopenhauer lo dijo antes: mirar el mundo de frente no es deprimirse, es dejar de engañarse. Desde Bolivia se ve distinto, y eso es lo que contamos.</p>
+      <p class="note">Hermano de Chaki Nacional: allí lo de adentro, aquí lo de afuera.</p>
+    </div>
+  </div></section>
+  </ProgramaPagina>
+  <Newsletter />
+</Base>

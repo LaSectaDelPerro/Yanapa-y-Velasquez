@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import ProgramaPagina from '../components/ProgramaPagina.astro';
+import Foto from '../components/Foto.astro';
+import Newsletter from '../components/Newsletter.astro';
+import c from '../data/chaki.json';
+---
+<Base title="Chaki Nacional" nav="chaki" description={c.lema}>
+  <ProgramaPagina c={c} tema="chaki" pagina="chaki-nacional/">
+  <section class="band chaki2" id="sobre"><div class="wrap two">
+    <Foto etiqueta="Foto del set de Chaki Nacional" formato="horizontal 16:9" ratio="16/9" alt="" />
+    <div data-reveal>
+      <h2>¿Por qué chaki?</h2>
+      <p>Porque el chaki es lucidez incómoda: la cabeza duele, pero se ve todo. Lo dijeron mejor Viscarra, Saenz y Bukowski. Aquí no se celebra la borrachera; se hace la cuenta de la noche anterior.</p>
+      <p class="note">Regla de la casa: el chaki es una metáfora. No hay alcohol en cámara.</p>
+    </div>
+  </div></section>
+  </ProgramaPagina>
+  <Newsletter />
+</Base>

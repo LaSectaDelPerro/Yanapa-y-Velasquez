@@ -1,0 +1,38 @@
+---
+import Base from '../../layouts/Base.astro';
+import Card from '../../components/Card.astro';
+import Newsletter from '../../components/Newsletter.astro';
+import { EJES } from '../../content.config';
+import { publicados, videos, infoVideo, fecha, img } from '../../lib';
+export function getStaticPaths() {
+  return Object.keys(EJES).map((id) => ({ params: { id } }));
+}
+const { id } = Astro.params as { id: keyof typeof EJES };
+const posts = (await publicados()).filter((p) => p.data.eje === id);
+const vids = (await videos()).filter((v) => v.data.eje === id);
+---
+<Base title={EJES[id]} seccion={id}>
+  <section class={`band ejehead e-${id}`}><div class="wrap">
+    <p class="kick">Eje temático</p>
+    <h1>{EJES[id]}</h1>
+    <p class="note">{posts.length} textos · {vids.length} videos</p>
+  </div></section>
+  <section class="band"><div class="wrap">
+    <div class="grid">
+      {posts.length ? posts.map((p, i) => <Card post={p} i={i} />) : <p class="empty">Aún no hay textos en este eje.</p>}
+    </div>
+    {vids.length > 0 && (
+      <>
+        <h2 style="margin-top:48px">Videos</h2>
+        <div class="vids">
+          {vids.map((v) => { const inf = infoVideo(v.data.enlace); const mini = img(v.data.miniatura) || (inf.yt ? `https://i.ytimg.com/vi/${inf.yt}/hqdefault.jpg` : ''); return (
+            <a class="vid" data-yt={inf.yt || undefined} href={v.data.enlace} target="_blank" rel="noopener">
+              <span class={`vthumb e-${v.data.eje}`}>{mini ? <img src={mini} alt="" loading="lazy" /> : <span class="vplay">▶</span>}<span class="vtag">{inf.plataforma}</span></span>
+              <h3>{v.data.titulo}</h3><span class="by">{fecha(v.data.fecha)}</span>
+            </a>); })}
+        </div>
+      </>
+    )}
+  </div></section>
+  <Newsletter />
+</Base>

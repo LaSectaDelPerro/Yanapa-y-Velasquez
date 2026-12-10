@@ -1,0 +1,45 @@
+---
+// Bloque de un programa de la firma (Chaki Nacional, Tedium Mundi): misma casa, otra piel.
+import sitio from '../data/sitio.json';
+import redesData from '../data/redes.json';
+import Videos from './Videos.astro';
+import { url } from '../lib';
+interface Props { c: any; tema: 'chaki' | 'mundo'; pagina: string; compacto?: boolean; hub?: boolean; nv?: number; na?: number }
+const { c, tema, pagina, compacto = false, hub = false, nv = 0, na = 0 } = Astro.props;
+const r = (redesData as any)[tema] ?? {};
+// Las cuatro redes principales siempre visibles; X solo si tiene enlace.
+const redes = [['tiktok', 'TikTok'], ['youtube', 'YouTube'], ['facebook', 'Facebook'], ['instagram', 'Instagram'], ['x', 'X']]
+  .filter(([k]) => k !== 'x' || r[k]).map(([k, n]) => [n, r[k] || '']);
+const hayAlguna = redes.some(([, v]) => v);
+const palabras = c.nombre.split(' ');
+const corte = 1;
+---
+<section class={`band prog ${tema}${compacto ? ' compacto' : ''}`} id={tema}>
+  <div class="wrap">
+    <div class="chead" data-reveal>
+      <p class="pre">Un programa de {sitio.firma}</p>
+      <h2 class="ctitle">{palabras.slice(0, corte).join(' ')} <span>{palabras.slice(corte).join(' ')}</span></h2>
+      <p class="clema">{c.lema}</p>
+      <p class="cdesc">{c.descripcion}</p>
+    </div>
+    <ol class="formatos partes">
+      {c.partes.map((f: any, i: number) => (
+        <li data-reveal style={`--i:${i}`}>
+          <a class="parte" href={hub ? (i === 0 ? '#videos' : '#revista') : url(pagina) + (i === 0 ? '#videos' : '#revista')}>
+            <span class="cuando">{f.cuando}{hub && ` · ${i === 0 ? nv : na}`}</span>
+            <h3>{f.nombre} <span class="arr">→</span></h3>
+            <p>{f.texto}</p>
+          </a>
+        </li>
+      ))}
+    </ol>
+    {compacto && <Videos programa={tema} limite={3} carrusel />}
+    <div class="cacts" data-reveal>
+      {compacto && <a class="btn amber" href={url(pagina)}>Conocer el programa <span class="arr">→</span></a>}
+      <div class="redesp" aria-label="Redes sociales">
+        {redes.map(([n, v]) => v ? <a class="btn ghost" href={v} target="_blank" rel="noopener">{n} ↗</a> : <span class="btn ghost off" title="Muy pronto">{n}</span>)}
+      </div>
+      {!hayAlguna && <span class="note">Muy pronto en estas redes.</span>}
+    </div>
+  </div>
+</section>

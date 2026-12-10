@@ -1,0 +1,39 @@
+---
+// Buscador: todo el contenido va en la página y se filtra en el navegador (rápido y sin servicios externos).
+import Base from '../layouts/Base.astro';
+import { SECCIONES, EJES } from '../content.config';
+import { publicados, videos, libros, url, fecha, infoVideo } from '../lib';
+const posts = await publicados();
+const vids = await videos();
+const libs = await libros();
+const items = [
+  ...posts.map((p) => ({ tipo: 'Artículo', t: p.data.titulo, d: p.data.resumen, meta: `${SECCIONES[p.data.seccion]} · ${EJES[p.data.eje]} · ${p.data.autor}`, f: fecha(p.data.fecha), href: url(`articulos/${p.id}/`), ext: false, txt: `${p.data.titulo} ${p.data.resumen} ${p.data.autor} ${SECCIONES[p.data.seccion]} ${EJES[p.data.eje]} ${(p.body ?? '').slice(0, 3000)}` })),
+  ...vids.map((v) => ({ tipo: `Video · ${infoVideo(v.data.enlace).plataforma}`, t: v.data.titulo, d: v.data.descripcion ?? '', meta: `${SECCIONES[v.data.programa]} · ${EJES[v.data.eje]}`, f: fecha(v.data.fecha), href: v.data.enlace, ext: true, txt: `${v.data.titulo} ${v.data.descripcion ?? ''} ${SECCIONES[v.data.programa]} ${EJES[v.data.eje]} video` })),
+  ...libs.map((b) => ({ tipo: 'Libro', t: b.data.titulo, d: b.data.resumen, meta: b.data.autores, f: '', href: url(`libros/${b.id}/`), ext: false, txt: `${b.data.titulo} ${b.data.resumen} ${b.data.autores} ${b.data.indice.join(' ')} libro` })),
+];
+---
+<Base title="Buscar" nav="buscar">
+  <section class="band"><div class="wrap read" style="max-width:820px">
+    <h1>Buscar</h1>
+    <label class="sbox"><span class="sr">Buscar en artículos, videos y libros</span>
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input type="search" data-buscar="todo" placeholder="Busca un tema, una ley, un autor…" autocomplete="off" autofocus />
+    </label>
+    <p class="note" data-estado="todo" role="status">{items.length ? 'Escribe al menos dos letras.' : 'Todavía no hay contenido publicado para buscar.'}</p>
+    <ul class="results" data-resultados="todo">
+      {items.map((it) => (
+        <li data-txt={it.txt} hidden>
+          <a href={it.href} target={it.ext ? '_blank' : undefined} rel={it.ext ? 'noopener' : undefined}>
+            <span class="rtipo">{it.tipo}</span>
+            <strong>{it.t}{it.ext && ' ↗'}</strong>
+            {it.d && <span class="rd">{it.d}</span>}
+            <span class="note">{it.meta}{it.f && ` · ${it.f}`}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div></section>
+</Base>
+<script is:inline>
+  document.addEventListener('astro:page-load', () => { const q = new URLSearchParams(location.search).get('q'); const i = document.querySelector('[data-buscar]'); if (i && q) { i.value = q; window.__buscar && window.__buscar(i); } });
+</script>

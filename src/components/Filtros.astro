@@ -1,0 +1,12 @@
+---
+// Botones para filtrar una lista por eje temático. Solo muestra los ejes que tienen contenido.
+import { EJES } from '../content.config';
+const { id, ejes = [] } = Astro.props as { id: string; ejes: string[] };
+const usados = Object.entries(EJES).filter(([k]) => ejes.includes(k));
+---
+{usados.length > 1 && (
+  <div class="filtros" data-filtros={id} role="group" aria-label="Filtrar por eje">
+    <button type="button" data-f="todo" aria-pressed="true">Todo</button>
+    {usados.map(([k, t]) => <button type="button" data-f={k} aria-pressed="false"><span class={`edot e-${k}`}></span>{t}</button>)}
+  </div>
+)}

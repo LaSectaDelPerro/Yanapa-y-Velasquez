@@ -1,0 +1,18 @@
+{
+  "firma": "Yanapa & Velázquez",
+  "firma_nota": "Orden elegido por ritmo y recordación; se cambia aquí.",
+  "lema": "Leemos la letra chica del poder.",
+  "descripcion": "Análisis legal, político y de inteligencia artificial desde Bolivia. Consultoría para decidir con pruebas.",
+  "mailerlite": "",
+  "formspree": "",
+  "correo": "",
+  "whatsapp": "",
+  "donaciones": {
+    "activo": false,
+    "titulo": "Apoya una revista independiente",
+    "texto": "No tenemos partido ni patrocinador que nos diga qué escribir. Si lo que hacemos te sirve, puedes apoyarlo con lo que quieras.",
+    "enlace": "",
+    "boton": "Apoyar",
+    "qr": ""
+  }
+}

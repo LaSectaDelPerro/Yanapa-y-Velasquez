@@ -1,0 +1,6 @@
+---
+import sitio from '../data/sitio.json';
+import { url } from '../lib';
+const [a, b] = sitio.firma.split('&').map((s) => s.trim());
+---
+<a class="logo" href={url()}>{b ? <>{a}<i>&amp;</i>{b}</> : a}</a>

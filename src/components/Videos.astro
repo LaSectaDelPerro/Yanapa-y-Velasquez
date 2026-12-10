@@ -1,0 +1,23 @@
+---
+import { videos, infoVideo, fecha, img } from '../lib';
+import { EJES } from '../content.config';
+const { programa, limite = 6, carrusel = false } = Astro.props;
+const lista = (await videos(programa)).slice(0, limite);
+---
+{lista.length > 0 && (
+  <div class={`vids${carrusel ? ' rail' : ''}`}>
+    {lista.map((v, i) => {
+      const inf = infoVideo(v.data.enlace);
+      const mini = img(v.data.miniatura) || (inf.yt ? `https://i.ytimg.com/vi/${inf.yt}/hqdefault.jpg` : '');
+      return (
+        <a class="vid" data-yt={inf.yt || undefined} data-eje={v.data.eje} href={v.data.enlace} target="_blank" rel="noopener" data-reveal style={`--i:${i % 3}`}>
+          <span class={`vthumb e-${v.data.eje}`}>{mini ? <img src={mini} alt="" loading="lazy" /> : <span class="vplay" aria-hidden="true">▶</span>}<span class="vtag">{inf.plataforma}</span></span>
+          <span class="vk"><span class={`edot e-${v.data.eje}`}></span>{EJES[v.data.eje as keyof typeof EJES]}</span>
+          <h3>{v.data.titulo}</h3>
+          {v.data.descripcion && <p>{v.data.descripcion}</p>}
+          <span class="by">{fecha(v.data.fecha)} · Ver en {inf.plataforma} ↗</span>
+        </a>
+      );
+    })}
+  </div>
+)}

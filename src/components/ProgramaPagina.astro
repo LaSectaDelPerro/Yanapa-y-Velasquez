@@ -1,0 +1,48 @@
+---
+// Página completa de un programa: su archivo de videos, su revista y sus redes.
+import Programa from './Programa.astro';
+import Videos from './Videos.astro';
+import Card from './Card.astro';
+import Donar from './Donar.astro';
+import Filtros from './Filtros.astro';
+import redesData from '../data/redes.json';
+import { publicados, videos } from '../lib';
+interface Props { c: any; tema: 'chaki' | 'mundo'; pagina: string }
+const { c, tema, pagina } = Astro.props;
+const posts = (await publicados()).filter((p) => p.data.seccion === tema);
+const vids = await videos(tema);
+const r = (redesData as any)[tema] ?? {};
+const ejes = [...new Set([...posts.map((p) => p.data.eje), ...vids.map((v) => v.data.eje)])];
+const redes = [['tiktok', 'TikTok'], ['youtube', 'YouTube'], ['facebook', 'Facebook'], ['instagram', 'Instagram'], ['x', 'X']].filter(([k]) => k !== 'x' || r[k]);
+---
+<Programa c={c} tema={tema} pagina={pagina} hub nv={vids.length} na={posts.length} />
+<nav class={`subnav ${tema}`} aria-label={`Secciones de ${c.nombre}`}>
+  <div class="wrap">
+    <a href="#videos">Videos <b>{vids.length}</b></a>
+    <a href="#revista">Revista <b>{posts.length}</b></a>
+    <a href="#redes">Redes</a>
+    <a href="#sobre">Sobre el programa</a>
+  </div>
+</nav>
+{ejes.length > 1 && <div class="band filtrobar"><div class="wrap"><span class="note">Filtrar por eje:</span><Filtros id="hub" ejes={ejes} /></div></div>}
+<section class="band" id="videos"><div class="wrap">
+  <div class="head"><h2>Videos</h2><span class="note">{vids.length ? `${vids.length} en total` : ''}</span></div>
+  {vids.length ? <div data-lista="hub"><Videos programa={tema} limite={999} /><p class="empty sinres" hidden>No hay videos en este eje.</p></div> : <p class="empty">Aquí aparecerá cada video de {c.nombre}, de TikTok, YouTube, Facebook o Instagram.</p>}
+</div></section>
+<section class="band soft" id="revista"><div class="wrap">
+  <div class="head"><h2>Revista</h2><span class="note">{posts.length ? `${posts.length} textos` : ''}</span></div>
+  <div class="grid" data-lista="hub">
+    {posts.length ? posts.map((p, i) => <Card post={p} i={i} />) : <p class="empty">Aquí aparecerá cada artículo y ensayo de {c.nombre}, con sus fuentes.</p>}
+    <p class="empty sinres" hidden>No hay textos en este eje.</p>
+  </div>
+</div></section>
+<section class="band" id="redes"><div class="wrap">
+  <h2>Síguenos</h2>
+  <div class="redesgrid">
+    {redes.map(([k, n]) => r[k]
+      ? <a class={`red ${k}`} href={r[k]} target="_blank" rel="noopener"><b>{n}</b><span>Abrir ↗</span></a>
+      : <span class={`red ${k} off`}><b>{n}</b><span>Muy pronto</span></span>)}
+  </div>
+</div></section>
+<slot />
+<section class="band" style="padding-top:0"><div class="wrap"><Donar /></div></section>

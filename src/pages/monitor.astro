@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import Card from '../components/Card.astro';
+import Newsletter from '../components/Newsletter.astro';
+import m from '../data/monitor.json';
+import { publicados, url } from '../lib';
+const posts = (await publicados()).filter((p) => p.data.seccion === 'monitor');
+---
+<Base title={m.titulo} nav="monitor" description={m.bajada}>
+  <section class="band"><div class="wrap two">
+    <div data-reveal>
+      <p class="kick">{m.primer_numero}</p>
+      <h1>{m.titulo}</h1>
+      <p class="lede">{m.bajada}</p>
+      <div class="acts"><a class="btn" href="#suscribirse">Recibirlo por correo <span class="arr">↓</span></a><a class="btn alt" href={url('contacto/')}>Pedir un informe a medida</a></div>
+    </div>
+    <div class="ficha" data-reveal style="--i:1">
+      <p class="note" style="margin:0 0 6px">Así es cada ficha</p>
+      <h3>Ley N.° ___ · Nombre de la norma</h3>
+      <ol>{m.ficha.map((f) => <li>{f}</li>)}</ol>
+      <div class="sem">{m.semaforo.map((s) => <span class={`dot ${s.color}`} title={s.nombre}></span>)}</div>
+    </div>
+  </div></section>
+  <section class="band soft"><div class="wrap">
+    <h2>El semáforo</h2>
+    <div class="svc">{m.semaforo.map((s, i) => <div data-reveal style={`--i:${i}`}><h3><span class={`dot ${s.color}`}></span> {s.nombre}</h3><p>{s.texto}</p></div>)}</div>
+  </div></section>
+  <section class="band"><div class="wrap">
+    <div class="head"><h2>Fichas publicadas</h2></div>
+    <div class="grid">{posts.length ? posts.map((p, i) => <Card post={p} i={i} />) : <p class="empty">Aquí aparecerán las fichas.</p>}</div>
+  </div></section>
+  <Newsletter />
+</Base>

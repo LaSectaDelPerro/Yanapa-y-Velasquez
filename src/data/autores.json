@@ -1,0 +1,35 @@
+{
+  "autores": [
+    {
+      "nombre": "Emilio Yanapa",
+      "inicial": "E",
+      "area": "Filosofía, lenguaje e inteligencia artificial",
+      "bio": "Analiza discursos, argumentos y el uso de la inteligencia artificial en la educación y el Estado. Escribe el libro Educación e IA.",
+      "temas": [
+        "IA y educación",
+        "Análisis del discurso",
+        "Argumentación"
+      ],
+      "foto": "/imagenes/emilio-yanapa.jpg",
+      "linkedin": "https://www.linkedin.com/in/emilio-yanapa"
+    },
+    {
+      "nombre": "Pablo Velázquez",
+      "inicial": "P",
+      "area": "Política, leyes y sociología",
+      "bio": "Lee leyes, decretos y reformas para explicar a quién afectan, qué cambian y qué riesgos traen.",
+      "temas": [
+        "Leyes y reformas",
+        "Riesgo político",
+        "Sociología"
+      ],
+      "foto": "",
+      "linkedin": ""
+    }
+  ],
+  "foto_duo": "",
+  "seudonimo": {
+    "nombre": "Zafado",
+    "nota": "Zafado es una firma de opinión de Chaki Nacional: escribe sin anestesia y sin pedir permiso."
+  }
+}
