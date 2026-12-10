@@ -10,7 +10,7 @@ export function getStaticPaths() {
 const { id } = Astro.params as { id: keyof typeof SECCIONES };
 const posts = (await publicados()).filter((p) => p.data.seccion === id);
 ---
-<Base title={SECCIONES[id]} seccion={id}>
+<Base title={SECCIONES[id]} seccion={id} description={`${SECCIONES[id]}: todo lo publicado por Yanapa & Velázquez.`}>
   <section class="band"><div class="wrap">
     <p class="kick">Sección</p>
     <h1>{SECCIONES[id]}</h1>

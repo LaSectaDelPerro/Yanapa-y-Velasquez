@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://lasectadelperro.github.io/Yanapa-y-Velasquez/sitemap.xml

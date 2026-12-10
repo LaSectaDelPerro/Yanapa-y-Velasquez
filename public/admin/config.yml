@@ -164,6 +164,7 @@ collections:
           - { name: descripcion, label: Descripción corta, widget: text }
           - { name: correo, label: Correo público, widget: string, required: false }
           - { name: whatsapp, label: WhatsApp (con código de país), widget: string, required: false, hint: 'Ej. 59170000000' }
+          - { name: google_verificacion, label: 'Google Search Console: etiqueta de verificación', widget: string, required: false, hint: 'Pega la etiqueta <meta name="google-site-verification" ...> que te da Google (o solo el código).' }
           - { name: mailerlite, label: 'MailerLite: código del formulario incrustado', widget: text, required: false, hint: 'Pega aquí todo el código HTML del formulario (Formularios > Formularios incrustados > Resumen > HTML). Al pegarlo se activa la suscripción en toda la web. Vacío = "Muy pronto".' }
           - { name: formspree, label: Formspree (código del formulario), widget: string, required: false, hint: 'Al llenarlo se activa el formulario de contacto.' }
           - name: donaciones

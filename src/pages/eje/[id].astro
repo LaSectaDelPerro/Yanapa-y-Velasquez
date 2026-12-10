@@ -11,7 +11,7 @@ const { id } = Astro.params as { id: keyof typeof EJES };
 const posts = (await publicados()).filter((p) => p.data.eje === id);
 const vids = (await videos()).filter((v) => v.data.eje === id);
 ---
-<Base title={EJES[id]} seccion={id}>
+<Base title={EJES[id]} seccion={id} description={`${EJES[id]}: artículos y videos de Yanapa & Velázquez, Chaki Nacional y Tedium Mundi.`}>
   <section class={`band ejehead e-${id}`}><div class="wrap">
     <p class="kick">Eje temático</p>
     <h1>{EJES[id]}</h1>

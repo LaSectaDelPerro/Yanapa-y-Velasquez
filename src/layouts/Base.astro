@@ -12,6 +12,13 @@ interface Props { title?: string; description?: string; image?: string; nav?: st
 const { title, description = sitio.descripcion, image, nav = '', seccion = '' } = Astro.props;
 const full = title ? `${title} · ${sitio.firma}` : `${sitio.firma}: ${sitio.lema}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+// Imagen para compartir: la de la página, o la del programa, o la general.
+const prog = seccion === 'chaki' || nav === 'chaki' ? 'og-chaki.png' : seccion === 'mundo' || nav === 'mundo' ? 'og-tedium.png' : 'og.png';
+const ogImg = new URL(image ?? url(prog), Astro.site);
+// Verificación de Google Search Console: acepta la etiqueta completa o solo el código.
+const gv = ((sitio as any).google_verificacion ?? '').trim();
+const gcode = (gv.match(/content=["']([^"']+)["']/)?.[1] ?? gv).trim();
+const ld = { '@context': 'https://schema.org', '@type': 'Organization', name: sitio.firma, slogan: sitio.lema, description: sitio.descripcion, url: new URL(url(), Astro.site).href, logo: new URL(url('og.png'), Astro.site).href, areaServed: 'BO' };
 // Enlaces rápidos (solo en pantallas anchas) y el menú completo del botón "Menú".
 const rapido = [
   ['consultoria', 'Consultoría', 'consultoria/'],
@@ -52,7 +59,18 @@ const slide = {
   <meta property="og:title" content={full} />
   <meta property="og:description" content={description} />
   <meta property="og:locale" content="es_BO" />
-  {image && <meta property="og:image" content={new URL(image, Astro.site)} />}
+  <meta property="og:url" content={canonical} />
+  <meta property="og:site_name" content={sitio.firma} />
+  <meta property="og:image" content={ogImg} />
+  {!image && <><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /></>}
+  <meta property="og:image:alt" content={full} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={full} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={ogImg} />
+  {gcode && <meta name="google-site-verification" content={gcode} />}
+  <link rel="sitemap" type="application/xml" href={url('sitemap.xml')} />
+  {nav === 'inicio' && <script type="application/ld+json" set:html={JSON.stringify(ld)} />}
   <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
   <link rel="alternate" type="application/rss+xml" title={sitio.firma} href={url('rss.xml')} />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
