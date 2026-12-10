@@ -1,6 +1,20 @@
 ---
 import NLForm from '../components/NLForm.astro';
 import { ClientRouter } from 'astro:transitions';
+// Tipografías servidas desde la propia web (sin conexión a Google Fonts). Licencia SIL Open Font License.
+import '@fontsource/cormorant-garamond/500.css';
+import '@fontsource/cormorant-garamond/600.css';
+import '@fontsource/cormorant-garamond/700.css';
+import '@fontsource/cormorant-garamond/500-italic.css';
+import '@fontsource/cormorant-garamond/600-italic.css';
+import '@fontsource/source-serif-4/400.css';
+import '@fontsource/source-serif-4/600.css';
+import '@fontsource/source-serif-4/400-italic.css';
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/500.css';
+import '@fontsource/inter/600.css';
+import '@fontsource/inter/800.css';
+import '@fontsource/anton/400.css';
 import '../styles/global.css';
 import sitio from '../data/sitio.json';
 import { EJES } from '../content.config';
@@ -73,9 +87,6 @@ const slide = {
   {nav === 'inicio' && <script type="application/ld+json" set:html={JSON.stringify(ld)} />}
   <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
   <link rel="alternate" type="application/rss+xml" title={sitio.firma} href={url('rss.xml')} />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Inter:wght@400;500;600;800&family=Anton&display=swap" rel="stylesheet" />
   <script is:inline>document.documentElement.classList.add("js")</script>
   <ClientRouter />
 </head>
@@ -129,7 +140,7 @@ const slide = {
         {listaRedes(redesData.firma).length > 0 && <p class="redes">{listaRedes(redesData.firma).map(([n, v]) => <a href={v} target="_blank" rel="noopener">{n}</a>)}</p>}
       </div>
       <div><a href={url()}>Inicio</a><a href={url('consultoria/')}>Consultoría</a><a href={url('monitor/')}>Monitor de leyes</a><a href={url('chaki-nacional/')}>Chaki Nacional</a><a href={url('tedium-mundi/')}>Tedium Mundi</a><a href={url('libros/')}>Libros</a></div>
-      <div><a href={url('nosotros/')}>Quiénes somos</a><a href={url('contacto/')}>Contacto</a><a href={url('nosotros/#independencia')}>Independencia</a><a href={url('rss.xml')}>RSS</a></div>
+      <div><a href={url('nosotros/')}>Quiénes somos</a><a href={url('contacto/')}>Contacto</a><a href={url('aviso-legal/')}>Aviso legal e independencia</a><a href={url('privacidad/')}>Privacidad</a><a href={url('terminos/')}>Términos de uso</a><a href={url('rss.xml')}>RSS</a></div>
     </div>
   </footer>
   <script>

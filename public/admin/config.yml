@@ -212,6 +212,16 @@ collections:
         label: Tedium Mundi (textos)
         file: src/data/mundo.json
         fields: *prog
+      - name: legal
+        label: Legal y privacidad
+        file: src/data/legal.json
+        fields:
+          - { name: borrador, label: 'Mostrar aviso "pendiente de revisión por un abogado"', widget: boolean, required: false, hint: 'Apágalo cuando un abogado haya revisado las páginas legales.' }
+          - { name: responsable, label: Responsable (nombre legal o razón social), widget: string, required: false, hint: 'Vacío = "Yanapa & Velázquez (Emilio Yanapa y Pablo Velázquez)". Pon la razón social si registran la empresa.' }
+          - { name: correo_legal, label: Correo para temas de privacidad, widget: string, required: false, hint: 'Vacío = se usa el correo público del sitio o la página de contacto.' }
+          - { name: ciudad, label: Ciudad y país, widget: string }
+          - { name: actualizado, label: Fecha de última actualización, widget: datetime, time_format: false, format: 'YYYY-MM-DD' }
+          - { name: creditos, label: Créditos (fotos, tipografías, imágenes), widget: text }
       - name: consultoria
         label: Consultoría
         file: src/data/consultoria.json

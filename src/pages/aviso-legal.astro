@@ -1,0 +1,28 @@
+---
+import Legal from '../components/Legal.astro';
+import legal from '../data/legal.json';
+import c from '../data/consultoria.json';
+---
+<Legal title="Aviso legal e independencia" description="Quién está detrás de Yanapa & Velázquez, cómo separamos la consultoría del trabajo editorial y qué no es asesoría.">
+  <h2>No es asesoría profesional</h2>
+  <p>Lo que publicamos en artículos, videos, el Monitor de leyes y la carta es análisis y opinión con fines informativos. No reemplaza la asesoría de un abogado, contador o asesor financiero sobre un caso concreto. El Monitor de leyes resume normas y señala riesgos posibles; para aplicarlas, consulta siempre el texto oficial publicado en la Gaceta Oficial.</p>
+  <p>Los informes de consultoría se entregan solo al cliente, según lo acordado por escrito en cada caso, y tampoco sustituyen la opinión jurídica de un abogado habilitado cuando se trate de una decisión legal.</p>
+
+  <h2>Independencia y conflictos de interés</h2>
+  <p>Trabajamos con empresas, instituciones públicas, organismos internacionales y equipos políticos. Para que eso no afecte lo que publicamos:</p>
+  <ul>
+    <li>{c.independencia}</li>
+    <li>Ningún cliente revisa ni aprueba nuestros contenidos antes de publicarlos.</li>
+    <li>No hacemos publicidad política pagada ni contenido patrocinado sin marcarlo como tal.</li>
+    <li>Los apoyos voluntarios y las compras de libros no dan derecho a influir en lo que publicamos.</li>
+  </ul>
+
+  <h2>Opinión y seudónimos</h2>
+  <p>La opinión va marcada como opinión. La firma Zafado es un seudónimo de opinión de Chaki Nacional y Yanapa & Velázquez responde por lo que publica.</p>
+
+  <h2>Correcciones y derecho de respuesta</h2>
+  <p>Si crees que publicamos un dato equivocado sobre ti o sobre tu organización, escríbenos con la prueba. Revisamos cada pedido y, si tienes razón, corregimos y lo indicamos en el mismo texto.</p>
+
+  <h2>Créditos</h2>
+  <p>{legal.creditos}</p>
+</Legal>

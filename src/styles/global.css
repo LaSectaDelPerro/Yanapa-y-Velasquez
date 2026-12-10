@@ -529,3 +529,4 @@ footer.site .nlform input::placeholder{color:#9db5b0}
 footer.site .nlform .btn{background:#9fb58f;color:#0a2a31;padding:9px 16px}
 footer.site .nlform .consent{font-size:12px}
 .clist .pronto{display:flex;justify-content:space-between;gap:12px;padding:14px 16px;border:1px dashed var(--line);border-radius:6px;color:var(--ink);font:500 16px Inter,sans-serif;opacity:.75}
+.nlform .consent a{display:inline;padding:0;color:inherit;text-decoration:underline;text-underline-offset:2px}

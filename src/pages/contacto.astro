@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import sitio from '../data/sitio.json';
 import redesData from '../data/redes.json';
 import autores from '../data/autores.json';
-import { listaRedes } from '../lib';
+import { listaRedes, url } from '../lib';
 const fs = sitio.formspree.trim();
 const action = fs ? (fs.startsWith('http') ? fs : `https://formspree.io/f/${fs}`) : '';
 const wa = sitio.whatsapp.replace(/\D/g, '');
@@ -27,6 +27,7 @@ const canales = [
           <div><label for="c-topic">Tema</label><select id="c-topic" name="tema"><option>Consultoría: leyes y riesgo político</option><option>Consultoría: IA en el Estado o la educación</option><option>Consultoría: discurso y comunicación</option><option>Invitación a medio, charla o colaboración</option><option>Chaki Nacional o Tedium Mundi</option><option>Otro</option></select></div>
           <div><label for="c-msg">Mensaje</label><textarea id="c-msg" name="mensaje" rows="5" required></textarea></div>
           <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" />
+          <p class="note">Usamos tus datos solo para responderte. Ver la <a href={url('privacidad/')}>política de privacidad</a>.</p>
           <div><button class="btn" type="submit">Enviar mensaje <span class="arr">→</span></button></div>
           <p class="ok" role="status" hidden></p>
         </form>

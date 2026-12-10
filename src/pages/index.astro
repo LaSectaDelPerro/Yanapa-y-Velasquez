@@ -47,7 +47,7 @@ const ejeN = (e: string) => todos.filter((p) => p.data.eje === e).length + vids.
         <a class={`pcard ${p.k}`} href={p.href} data-reveal style={`--i:${i}`}>
           <span class="pl">{p.l}</span>
           <span class="pn">{p.n}</span>
-          <span class="pc">{p.v} videos · {p.a} textos <span class="arr">→</span></span>
+          <span class="pc">{p.v + p.a === 0 ? 'Muy pronto' : `${p.v} ${p.v === 1 ? 'video' : 'videos'} · ${p.a} ${p.a === 1 ? 'texto' : 'textos'}`} <span class="arr">→</span></span>
         </a>
       ))}
     </div>

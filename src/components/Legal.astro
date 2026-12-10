@@ -1,0 +1,23 @@
+---
+// Envoltorio común de las páginas legales: título, fecha, aviso de borrador y datos del responsable.
+import Base from '../layouts/Base.astro';
+import legal from '../data/legal.json';
+import sitio from '../data/sitio.json';
+import { url } from '../lib';
+interface Props { title: string; description: string }
+const { title, description } = Astro.props;
+const quien = legal.responsable.trim() || `${sitio.firma} (Emilio Yanapa y Pablo Velázquez)`;
+const correo = legal.correo_legal.trim() || sitio.correo.trim();
+const fecha = new Date(legal.actualizado + 'T12:00:00').toLocaleDateString('es-BO', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<Base title={title} description={description}>
+  <section class="band"><div class="wrap read legal">
+    <h1>{title}</h1>
+    <p class="note">Última actualización: {fecha}</p>
+    {legal.borrador && <p class="ok">Versión inicial, pendiente de revisión por un abogado. Puede cambiar.</p>}
+    <slot />
+    <hr />
+    <p class="note">Responsable: {quien}. {legal.ciudad}. {correo ? <>Contacto: <a href={`mailto:${correo}`}>{correo}</a>.</> : <>Contacto: <a href={url('contacto/')}>página de contacto</a>.</>}</p>
+    <p class="note"><a href={url('privacidad/')}>Privacidad</a> · <a href={url('terminos/')}>Términos de uso</a> · <a href={url('aviso-legal/')}>Aviso legal e independencia</a></p>
+  </div></section>
+</Base>

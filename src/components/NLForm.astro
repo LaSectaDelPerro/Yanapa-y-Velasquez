@@ -3,7 +3,7 @@
 // En el panel se pega el código HTML del formulario incrustado (o solo su dirección):
 // de ahí se toma la dirección de envío. Si el campo está vacío, el formulario queda en "Muy pronto".
 import sitio from '../data/sitio.json';
-import { mailerliteAction } from '../lib';
+import { mailerliteAction, url } from '../lib';
 interface Props { id: string; compacto?: boolean }
 const { id, compacto = false } = Astro.props;
 const action = mailerliteAction((sitio as any).mailerlite ?? '');
@@ -14,7 +14,7 @@ const action = mailerliteAction((sitio as any).mailerlite ?? '');
     <input type="hidden" name="ml-submit" value="1" />
     <input type="hidden" name="anticsrf" value="true" />
     <button class="btn" type="submit">Suscribirme <span class="arr">→</span></button>
-    <p class="consent">Al suscribirte aceptas recibir nuestra carta por correo. Te llegará un correo para <b>confirmar tu suscripción</b>; sin esa confirmación no te enviamos nada. Te das de baja con un clic desde cualquier envío. Tus datos los guarda MailerLite y no los compartimos con nadie.</p>
+    <p class="consent">Al suscribirte, {sitio.firma} te enviará su carta por correo (análisis y novedades, cada quincena). Te llegará un correo para <b>confirmar tu suscripción</b>; sin esa confirmación no te enviamos nada. Te das de baja con un clic desde cualquier envío. Tu correo lo guarda MailerLite por encargo nuestro y no lo compartimos con nadie. <a href={url('privacidad/')}>Política de privacidad</a>.</p>
     <p class="ok" role="status" hidden></p>
   </form>
 ) : (

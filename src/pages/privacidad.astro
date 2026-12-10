@@ -1,0 +1,36 @@
+---
+import Legal from '../components/Legal.astro';
+import sitio from '../data/sitio.json';
+import { url } from '../lib';
+const ml = !!(sitio as any).mailerlite;
+const fs = !!sitio.formspree;
+---
+<Legal title="Política de privacidad" description="Qué datos recoge la web de Yanapa & Velázquez, para qué, con quién se comparten y cómo pedir que se borren.">
+  <p>Esta web se puede leer sin dar ningún dato. Solo nos llegan datos tuyos si tú decides suscribirte a la carta o escribirnos.</p>
+
+  <h2>Qué no hacemos</h2>
+  <ul>
+    <li>No usamos cookies propias ni herramientas de analítica o publicidad (ni Google Analytics, ni píxeles de Facebook o TikTok).</li>
+    <li>No vendemos ni cedemos datos a nadie.</li>
+    <li>Las tipografías se sirven desde esta misma web, sin conectar con Google Fonts.</li>
+  </ul>
+
+  <h2>Carta por correo (newsletter)</h2>
+  <p>Si te suscribes, guardamos tu correo electrónico para enviarte nuestra carta: análisis, novedades de Chaki Nacional y Tedium Mundi, y avisos de libros. La suscripción tiene <strong>doble confirmación</strong>: no te enviamos nada hasta que confirmes desde el correo que te llega. Puedes darte de baja cuando quieras con el enlace que va al final de cada envío.</p>
+  <p>La lista se gestiona con <strong>MailerLite</strong> (MailerLite Limited, Irlanda), que guarda los correos en nuestro nombre y puede registrar si abres un envío o haces clic en él. Más información en la <a href="https://www.mailerlite.com/legal/privacy-policy" target="_blank" rel="noopener">política de privacidad de MailerLite</a>.{!ml && ' (La suscripción todavía no está activa.)'}</p>
+
+  <h2>Formulario de contacto y mensajes</h2>
+  <p>Si nos escribes, usamos tu nombre, tu correo y tu mensaje solo para responderte y, si corresponde, preparar una propuesta de consultoría.{fs ? ' Los mensajes del formulario pasan por Formspree, un servicio que nos los reenvía por correo.' : ''} Si nos escribes por WhatsApp, LinkedIn u otra red, se aplican además las condiciones de esa plataforma.</p>
+
+  <h2>Videos y enlaces a redes</h2>
+  <p>Los videos de YouTube solo se cargan cuando tocas para reproducirlos, y se usan en modo de privacidad mejorada (youtube-nocookie.com). Las miniaturas de esos videos se muestran desde los servidores de YouTube, lo que les permite ver tu dirección IP. Los enlaces a TikTok, Facebook, Instagram, X o LinkedIn te llevan a esas plataformas, con sus propias reglas.</p>
+
+  <h2>Alojamiento</h2>
+  <p>La web está alojada en GitHub Pages (GitHub, Inc.), que puede registrar datos técnicos de las visitas, como la dirección IP, por motivos de seguridad. Ver la <a href="https://docs.github.com/es/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">declaración de privacidad de GitHub</a>.</p>
+
+  <h2>Cuánto tiempo guardamos los datos</h2>
+  <p>Los correos de la carta, mientras sigas suscrito. Los mensajes de contacto, mientras haga falta para responderte o para la relación de trabajo que resulte de ellos.</p>
+
+  <h2>Tus derechos</h2>
+  <p>Puedes pedirnos en cualquier momento ver, corregir o borrar tus datos, o dejar de recibir correos. Escríbenos por la <a href={url('contacto/')}>página de contacto</a> y lo hacemos sin costo. En Bolivia, la Constitución Política del Estado reconoce el derecho a la privacidad y a la protección de los datos personales (artículos 21 y 130).</p>
+</Legal>

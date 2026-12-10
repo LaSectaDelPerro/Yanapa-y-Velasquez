@@ -4,7 +4,7 @@ import { EJES } from '../content.config';
 export async function GET(context) {
   const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
   const abs = (p) => new URL(base + p, context.site).href;
-  const fijas = ['', 'consultoria/', 'monitor/', 'chaki-nacional/', 'tedium-mundi/', 'libros/', 'nosotros/', 'contacto/'];
+  const fijas = ['', 'consultoria/', 'monitor/', 'chaki-nacional/', 'tedium-mundi/', 'libros/', 'nosotros/', 'contacto/', 'privacidad/', 'terminos/', 'aviso-legal/'];
   const arts = (await publicados()).map((a) => [`articulos/${a.id}/`, a.data.fecha]);
   const libs = (await libros()).map((l) => [`libros/${l.id}/`]);
   const ejes = Object.keys(EJES).map((e) => [`eje/${e}/`]);
